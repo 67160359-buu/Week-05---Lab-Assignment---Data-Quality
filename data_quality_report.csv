@@ -1,0 +1,9 @@
+﻿Metric,Before Cleaning (Raw),After Cleaning (Clean),Status / Action Taken
+Total Rows (จำนวนแถวทั้งหมด),624,612,ลบรายการซ้ำซ้อนแบบสมบูรณ์ออก (-12 แถว)
+Missing Customer Email (อีเมลสูญหาย),15,0,"แทนที่ด้วย ""unknown@example.com"""
+Exact Duplicate Rows (แถวซ้ำซ้อนแบบสมบูรณ์),12,0,จัดการ Deduplicated เรียบร้อยแล้ว
+Invalid / Missing Dates (วันที่ผิดพลาด/สูญหาย),12,0,แทนที่ด้วย Load_Timestamp (Fallback Strategy)
+Mismatched Transaction Amounts (ยอดเงินไม่ตรงตามสูตร),50,50,คำนวณ Expected_Amount และสร้าง Accuracy_Flag ตรวจสอบ
+Outliers Capped (รายการนอกขอบเขต IQR - ไม่ใช่โปรโมชัน),19,19 (Capped),ทำ Clipping ด้วยขอบเขต IQR [-758.22 ถึง 2092.50]
+Late Loads (> 24 Hours) (การโหลดข้อมูลล่าช้า),N/A (คำนวณหลังคลีนวันที่),15,คำนวณชั่วโมงล้าช้า (Load_Delay_Hours) และติด Is_Late Flag
+Invalid / Unknown Order Statuses (สถานะที่ไม่ถูกต้อง),16,5,"Standardize สถานะเป็น Completed, Cancelled, Processing, Returned, Unknown"
